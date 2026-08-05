@@ -8,7 +8,9 @@ hero_tagline: >-
   I turn data into insight and ideas into software — from enterprise BI
   pipelines and AI-driven systems to a macOS app for film photographers.
 skills: T-SQL, MDX, Microsoft Fabric, MS Analysis Services, MCP, Java, Spring Boot, Python, SwiftUI
-photo: /resources/Foto_Benedict_Weichselbaum_Med.jpg
+photo: /resources/Foto_Benedict.webp
+
+gallery_title: In the frame — drag the strip
 ---
 
 ## About me

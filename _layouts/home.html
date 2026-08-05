@@ -1,56 +1,297 @@
 ---
 layout: default
 ---
-<div class="wrap">
+{%- assign portrait = page.photo | default: '/resources/Foto_Benedict.webp' -%}
 
-  <section class="hero">
-    <div class="hero-text">
-      <p class="eyebrow">{{ page.location | default: 'Brilon, Germany' }}</p>
-      <h1>{{ page.hero_name | default: 'Benedict Weichselbaum' }}</h1>
-      <p class="hero-role">{{ page.hero_role | default: 'Computer Scientist · BI Consultant · SwiftUI Developer' }}</p>
-      <p class="hero-tagline">{{ page.hero_tagline | default: 'I turn data into insight and ideas into software — from enterprise BI pipelines to a Mac app for film photographers.' }}</p>
-      <div class="hero-actions">
-        <a class="btn btn-primary" href="{{ '/cv/' | relative_url }}">View CV</a>
+<div class="dr-home">
+
+  <!-- ===== Hero + negative→positive slider ===== -->
+  <section class="dr-hero">
+    <div class="dr-hero-text">
+      <p class="eyebrow"><span class="pin"></span>{{ page.location | default: 'Brilon, Germany' }} · 51.3°N</p>
+      <h1>{{ page.hero_name | default: 'Benedict Weichselbaum' | replace: ' ', '<br>' }}</h1>
+      <p class="dr-role">{{ page.hero_role | default: 'Data Engineer · BI Consultant · Software Engineer' }}</p>
+      <p class="dr-tagline">{{ page.hero_tagline | default: 'I turn data into insight and ideas into software — from enterprise BI pipelines and AI-driven systems to a macOS app for film photographers.' }}</p>
+      <div class="dr-actions">
+        <a class="btn btn-primary" href="{{ '/cv/' | relative_url }}">VIEW CV →</a>
         <a class="btn" href="{{ '/contact/' | relative_url }}">Get in touch</a>
         <a class="btn btn-ghost" href="https://github.com/benedictweichselbaum" rel="noopener" target="_blank">GitHub ↗</a>
       </div>
-      <div class="chips">
-        {%- assign skills = page.skills | default: 'SQL,MDX,MS Analysis Services,Spring Boot,Java,TypeScript,Angular,Python,SwiftUI' | split: ',' -%}
-        {%- for s in skills -%}<span class="chip">{{ s | strip }}</span>{%- endfor -%}
+    </div>
+
+    <div class="dr-hero-media">
+      <div class="negpos-wrap">
+        <div class="negpos-cap top"><span>GRAINFORGE · SCAN → POSITIVE</span><span class="hot">◀ drag ▶</span></div>
+        <div class="negpos" data-split="96">
+          <img class="np-neg" src="{{ portrait | relative_url }}" alt="" aria-hidden="true">
+          <div class="np-neg-layer">
+            <span class="np-tag neg">negative.raw</span>
+          </div>
+          <div class="np-pos-layer">
+            <img class="np-pos" src="{{ portrait | relative_url }}" alt="Portrait of Benedict Weichselbaum, developing from film negative to positive">
+            <span class="np-tag pos">{{ portrait | split: '/' | last }}</span>
+          </div>
+          <div class="np-handle"><div class="np-knob">⇄</div></div>
+        </div>
+        <div class="negpos-cap bottom"><span>f/2 · 1/60</span></div>
       </div>
     </div>
-    {%- if page.photo -%}
-    <div class="hero-photo">
-      <img src="{{ page.photo | relative_url }}" alt="Portrait of Benedict Weichselbaum" width="440" height="550">
-    </div>
-    {%- endif -%}
   </section>
 
-  <section class="reading">
-    {{ content }}
-  </section>
-
-  {%- if site.posts.size > 0 -%}
-  <section class="section">
-    <div class="section-head">
-      <h2>Latest writing</h2>
-      <a class="more" href="{{ '/writing/' | relative_url }}">All posts →</a>
+  {%- assign about = content | strip -%}
+  {%- if about != '' -%}
+  <!-- ===== About ===== -->
+  <section class="dr-section">
+    <div class="dr-inner">
+      <p class="section-tag">// about</p>
+      <div class="dr-about">
+        {{ content }}
+      </div>
     </div>
-    <div class="card-grid">
-      {%- for post in site.posts limit: 3 -%}
-      <a class="post-card" href="{{ post.url | relative_url }}">
-        <div class="meta">
-          <time datetime="{{ post.date | date_to_xmlschema }}">{{ post.date | date: '%b %-d, %Y' }}</time>
-          {%- assign cats = post.categories | join: ' · ' -%}
-          {%- if cats != '' %}<span class="tag">{{ cats }}</span>{% endif -%}
+  </section>
+  {%- endif -%}
+
+  <!-- ===== The work — pipeline + query ===== -->
+  <section class="dr-section">
+    <div class="dr-inner">
+      <p class="section-tag">The work — career &amp; stack</p>
+      <div class="dr-work-grid">
+
+        <div>
+          <div class="dr-colhead">career</div>
+          <div class="pipe">
+            <div class="pipe-node">
+              <div class="pipe-rail"><div class="sq"></div><div class="line"></div></div>
+              <div class="pipe-body">
+                <div class="pipe-stage">2018 – 2021</div>
+                <div class="pipe-title">Computer Science, B.Sc.</div>
+                <div class="pipe-meta">DHBW Stuttgart · dual study with DATEV eG</div>
+              </div>
+            </div>
+            <div class="pipe-node">
+              <div class="pipe-rail"><div class="sq"></div><div class="line"></div></div>
+              <div class="pipe-body">
+                <div class="pipe-stage">2021 – 2024</div>
+                <div class="pipe-title">Computer Science, M.Sc.</div>
+                <div class="pipe-meta">FAU Erlangen-Nürnberg · working student at DATEV eG alongside</div>
+              </div>
+            </div>
+            <div class="pipe-node">
+              <div class="pipe-rail"><div class="sq"></div><div class="line"></div></div>
+              <div class="pipe-body">
+                <div class="pipe-stage">2023 – 2024</div>
+                <div class="pipe-title">Software Engineer</div>
+                <div class="pipe-meta">DATEV eG · Java · Spring Boot</div>
+              </div>
+            </div>
+            <div class="pipe-node">
+              <div class="pipe-rail"><div class="sq"></div></div>
+              <div class="pipe-body">
+                <div class="pipe-stage">since 2024</div>
+                <div class="pipe-title">Data Engineer &amp; BI Consultant</div>
+                <div class="pipe-meta">Bissantz &amp; Company · ETL, data warehouses, AI</div>
+              </div>
+            </div>
+          </div>
         </div>
-        <h3>{{ post.title }}</h3>
-        <p>{{ post.description | default: post.excerpt | strip_html | truncate: 140 }}</p>
-        <span class="read-more">Read →</span>
-      </a>
-      {%- endfor -%}
+
+        <div>
+          <div class="dr-colhead">stack — query result</div>
+          <div class="query">
+            <div class="query-bar"><span class="b hot"></span><span class="b"></span><span class="b"></span><span class="t">bw@studio ~ query.sql</span></div>
+            <div class="query-sql">
+              <div><span class="kw">SELECT</span> skill, level</div>
+              <div><span class="kw">FROM</span> benedict.stack <span class="kw">ORDER BY</span> level <span class="kw">DESC</span>;</div>
+            </div>
+            <div class="query-head"><span>skill</span><span>level</span></div>
+            <div class="query-row"><span class="s">T-SQL</span><span class="lv">expert</span></div>
+            <div class="query-row"><span class="s">Python</span><span class="lv">advanced</span></div>
+            <div class="query-row"><span class="s">MDX / SSAS</span><span class="lv">advanced</span></div>
+            <div class="query-row"><span class="s">Java / Spring</span><span class="lv">solid</span></div>
+            <div class="query-row"><span class="s">Microsoft Fabric</span><span class="lv">advanced</span></div>
+            <div class="query-row"><span class="s">SwiftUI</span><span class="lv">solid</span></div>
+            <div class="query-foot">6 rows · 0.021s · <span class="ok">OK</span></div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== Photo gallery — draggable film strip =====
+       Frames are the photos flagged `featured: true` in the _galleries/ files,
+       newest gallery first; each roll is spliced in behind its own leader. -->
+  {%- assign galleries = site.galleries | sort: 'date' | reverse -%}
+  {%- capture featured_count -%}
+    {%- for g in galleries -%}{%- for p in g.photos -%}{%- if p.featured -%}x{%- endif -%}{%- endfor -%}{%- endfor -%}
+  {%- endcapture -%}
+  {%- assign featured_count = featured_count | strip | size -%}
+  {%- if featured_count > 0 -%}
+  <section class="dr-section fs-section">
+    <div class="fs-inner">
+      <div class="dr-head-row">
+        <p class="section-tag" style="margin:0">{{ page.gallery_title | default: 'In the frame — drag the strip' }}</p>
+        <a class="dr-more" href="{{ '/photography/' | relative_url }}">All photography →</a>
+      </div>
+    </div>
+
+    <div class="fs-viewport">
+      <div class="filmstrip" tabindex="0" role="region" aria-label="Photography film strip — drag or use the arrow keys to scroll">
+        <div class="fs-strip">
+          <div class="fs-perf" aria-hidden="true"></div>
+          <div class="fs-track">
+
+            {%- for g in galleries -%}
+            {%- assign d = g.defaults -%}
+            {%- assign shots = g.photos | where: 'featured', true -%}
+            {%- if shots.size > 0 -%}
+
+            <div class="fs-leader" aria-hidden="true"><span>{{ g.roll | default: g.title }}</span></div>
+
+            {%- for f in shots -%}
+            {%- assign half = forloop.index | divided_by: 2 -%}
+            {%- assign rem = forloop.index | modulo: 2 -%}
+            {%- assign stock = f.stock | default: d.stock -%}
+            {%- assign camera = f.camera | default: d.camera -%}
+            {%- assign label = f.caption | default: stock | default: g.title -%}
+            <figure class="fs-frame">
+              <div class="fs-edge" aria-hidden="true">
+                <span class="n">{% if rem == 1 %}{{ half | plus: 1 }}{% else %}{{ half }}A{% endif %}</span>
+                <span class="k">{{ stock }}</span>
+              </div>
+              <div class="fs-window">
+                <a href="{{ g.url | relative_url }}" tabindex="-1" aria-label="{{ label | escape }} — open the {{ g.title }} gallery">
+                  <img src="{{ f.src | relative_url }}" alt="{{ f.alt | default: label }}" loading="lazy" decoding="async" draggable="false">
+                </a>
+              </div>
+              <figcaption class="fs-edge bottom">
+                <span>{{ label }}</span>
+                <span class="c">{{ camera }}</span>
+              </figcaption>
+            </figure>
+            {%- endfor -%}
+            {%- endif -%}
+            {%- endfor -%}
+
+            <div class="fs-tail" aria-hidden="true"><span>End of roll</span></div>
+
+          </div>
+          <div class="fs-perf" aria-hidden="true"></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="fs-inner">
+      <p class="fs-hint"><span class="hot">◀ drag ▶</span> scroll, swipe or use the arrow keys</p>
+    </div>
+  </section>
+  {%- endif -%}
+
+  <!-- ===== Latest writing ===== -->
+  {%- if site.posts.size > 0 -%}
+  <section class="dr-section">
+    <div class="dr-inner">
+      <div class="section-head">
+        <h2>Latest writing</h2>
+        <a class="more" href="{{ '/writing/' | relative_url }}">All posts →</a>
+      </div>
+      <div class="card-grid">
+        {%- for post in site.posts limit: 3 -%}
+        <a class="post-card" href="{{ post.url | relative_url }}">
+          <div class="meta">
+            <time datetime="{{ post.date | date_to_xmlschema }}">{{ post.date | date: '%b %-d, %Y' }}</time>
+            {%- assign cats = post.categories | join: ' · ' -%}
+            {%- if cats != '' %}<span class="tag">{{ cats }}</span>{% endif -%}
+          </div>
+          <h3>{{ post.title }}</h3>
+          <p>{{ post.description | default: post.excerpt | strip_html | truncate: 120 }}</p>
+          <span class="read-more">Read →</span>
+        </a>
+        {%- endfor -%}
+      </div>
     </div>
   </section>
   {%- endif -%}
 
 </div>
+
+<script>
+  (function () {
+    document.querySelectorAll('.negpos').forEach(function (el) {
+      var init = el.getAttribute('data-split');
+      if (init) el.style.setProperty('--split', init + '%');
+      function set(clientX) {
+        var r = el.getBoundingClientRect();
+        var p = ((clientX - r.left) / r.width) * 100;
+        p = Math.max(4, Math.min(96, p));
+        el.style.setProperty('--split', p + '%');
+      }
+      var drag = false;
+      el.addEventListener('pointerdown', function (e) { drag = true; el.setPointerCapture(e.pointerId); set(e.clientX); });
+      el.addEventListener('pointermove', function (e) { if (drag) set(e.clientX); });
+      el.addEventListener('pointerup', function () { drag = false; });
+      el.addEventListener('pointercancel', function () { drag = false; });
+    });
+  })();
+
+  /* Film strip — click-and-drag scrolling with a little inertia.
+     Touch is left to native scrolling so the two don't fight each other. */
+  (function () {
+    var calm = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+    document.querySelectorAll('.filmstrip').forEach(function (rail) {
+      var down = false, startX = 0, startScroll = 0, moved = 0;
+      var lastX = 0, lastT = 0, vel = 0, raf = 0;
+
+      function halt() { if (raf) { cancelAnimationFrame(raf); raf = 0; } }
+
+      rail.addEventListener('pointerdown', function (e) {
+        if (e.pointerType === 'touch' || e.button !== 0) return;
+        halt();
+        down = true; moved = 0; vel = 0;
+        startX = lastX = e.clientX;
+        startScroll = rail.scrollLeft;
+        lastT = e.timeStamp;
+        rail.classList.add('is-dragging');
+        rail.setPointerCapture(e.pointerId);
+      });
+
+      rail.addEventListener('pointermove', function (e) {
+        if (!down) return;
+        e.preventDefault();
+        var dx = e.clientX - startX;
+        moved = Math.max(moved, Math.abs(dx));
+        rail.scrollLeft = startScroll - dx;
+        var dt = e.timeStamp - lastT;
+        if (dt > 0) vel = (e.clientX - lastX) / dt;   // px per ms
+        lastX = e.clientX; lastT = e.timeStamp;
+      });
+
+      function release() {
+        if (!down) return;
+        down = false;
+        rail.classList.remove('is-dragging');
+        if (calm) return;
+        var v = vel * 16;                             // px per frame
+        if (Math.abs(v) < 1) return;
+        raf = requestAnimationFrame(function glide() {
+          rail.scrollLeft -= v;
+          v *= 0.93;
+          raf = Math.abs(v) > 0.4 ? requestAnimationFrame(glide) : 0;
+        });
+      }
+
+      rail.addEventListener('pointerup', release);
+      rail.addEventListener('pointercancel', release);
+
+      // a drag that ends on a frame must not count as a click on its link
+      rail.addEventListener('click', function (e) {
+        if (moved > 6) { e.preventDefault(); e.stopPropagation(); }
+      }, true);
+
+      rail.addEventListener('dragstart', function (e) { e.preventDefault(); });
+      rail.addEventListener('wheel', halt, { passive: true });
+      rail.addEventListener('touchstart', halt, { passive: true });
+    });
+  })();
+</script>

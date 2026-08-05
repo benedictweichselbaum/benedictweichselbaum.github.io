@@ -5,7 +5,7 @@ permalink: /cv/
 lead: Data engineer and BI consultant with roots in professional software engineering, building BI data pipelines with a growing focus on AI-driven systems (MCP servers, agentic AI). My consulting work also gives me experience in direct customer contact.
 ---
 
-<img class="cv-photo" src="/resources/Foto_Benedict_Weichselbaum_Med.jpg" alt="Benedict Weichselbaum" width="150" height="188">
+<img class="cv-photo" src="/resources/Bewerbungsfoto_Weichselbaum.webp" alt="Benedict Weichselbaum" width="150" height="225" loading="lazy">
 
 ## Professional Experience
 

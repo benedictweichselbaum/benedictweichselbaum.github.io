@@ -33,6 +33,20 @@ plugins:
   - jekyll-seo-tag
   - jekyll-sitemap
 
+# Photo galleries — one file per gallery in _galleries/
+collections:
+  galleries:
+    output: true
+    permalink: /photography/:name/
+
+defaults:
+  - scope: { path: "", type: galleries }
+    values:
+      layout: gallery
+
+exclude:
+  - resources/gallery/README.md   # notes for me, not a page
+
 # Exclude from processing.
 # The following items will not be processed, by default.
 # Any item listed under the `exclude:` key here will be automatically added to

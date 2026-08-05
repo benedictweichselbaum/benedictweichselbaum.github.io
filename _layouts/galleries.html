@@ -1,0 +1,43 @@
+---
+layout: default
+---
+{%- assign galleries = site.galleries | sort: 'date' | reverse -%}
+
+<div class="wrap">
+  <header class="page-header">
+    <h1>{{ page.title }}</h1>
+    {%- if page.lead -%}<p class="lead">{{ page.lead }}</p>{%- endif -%}
+  </header>
+
+  {%- assign intro = content | strip -%}
+  {%- if intro != '' -%}
+  <div class="page-content gal-intro">{{ content }}</div>
+  {%- endif -%}
+
+  {%- if galleries.size > 0 -%}
+  <div class="gcard-grid">
+    {%- for g in galleries -%}
+    {%- assign cover = g.cover | default: g.photos[0].src -%}
+    <a class="gcard" href="{{ g.url | relative_url }}">
+      <div class="gcard-media">
+        {%- if cover -%}
+        <img src="{{ cover | relative_url }}" alt="" loading="lazy" decoding="async">
+        {%- endif -%}
+        <span class="gcard-count">{{ g.photos | size }} frames</span>
+      </div>
+      <div class="gcard-body">
+        <div class="gcard-meta">
+          {%- if g.date -%}<time datetime="{{ g.date | date_to_xmlschema }}">{{ g.date | date: '%b %Y' }}</time>{%- endif -%}
+          {%- if g.location -%}<span class="tag">{{ g.location }}</span>{%- endif -%}
+        </div>
+        <h2>{{ g.title }}</h2>
+        {%- if g.lead -%}<p>{{ g.lead }}</p>{%- endif -%}
+        <span class="read-more">View gallery →</span>
+      </div>
+    </a>
+    {%- endfor -%}
+  </div>
+  {%- else -%}
+  <p>No galleries yet — check back soon.</p>
+  {%- endif -%}
+</div>
