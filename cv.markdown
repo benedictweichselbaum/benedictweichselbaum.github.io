@@ -91,12 +91,12 @@ lead: Data engineer and BI consultant with roots in professional software engine
     <div class="chips"><span class="chip">T-SQL</span><span class="chip">Python</span><span class="chip">MDX</span><span class="chip">Microsoft Fabric</span><span class="chip">MS Analysis Services</span><span class="chip">Multi-dimensional Modelling</span></div>
   </div>
   <div class="skill-card">
-    <h3>AI &amp; Agentic Systems</h3>
-    <div class="chips"><span class="chip">Claude Certified Architect – Foundations</span><span class="chip">Model Context Protocol (MCP)</span></div>
+    <h3>Certifications</h3>
+    <div class="chips"><span class="chip">Microsoft Certified: Fabric Data Engineer Associate (DP-700)</span><span class="chip">Claude Certified Architect – Foundations</span></div>
   </div>
   <div class="skill-card">
     <h3>Software Development</h3>
-    <div class="chips"><span class="chip">Java</span><span class="chip">Spring Boot</span><span class="chip">SwiftUI</span><span class="chip">Microservices</span></div>
+    <div class="chips"><span class="chip">Java</span><span class="chip">Spring Boot</span><span class="chip">SwiftUI</span><span class="chip">Microservices</span><span class="chip">Model Context Protocol (MCP)</span></div>
   </div>
   <div class="skill-card">
     <h3>DevOps</h3>
