@@ -46,6 +46,7 @@ defaults:
 
 exclude:
   - resources/gallery/README.md   # notes for me, not a page
+  - "resources/gallery/**/*.JPEG" # camera/scan originals — the web-ready .jpg files ship instead
 
 # Exclude from processing.
 # The following items will not be processed, by default.
